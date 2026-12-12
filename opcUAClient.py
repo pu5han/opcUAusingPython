@@ -3,7 +3,10 @@ sys.path.insert(0, "..")
 from opcua import Client
 
 if __name__ == "__main__":
-    client = Client("opc.tcp://localhost:4840/freeopcua/server/")
+    server_host = sys.argv[1] if len(sys.argv) > 1 else "localhost"
+    endpoint = f"opc.tcp://{server_host}:4840/freeopcua/server/"
+    client = Client(endpoint)
+    print(f"Connecting to {endpoint}")
     #connect using a user
     # client = Client("opc.tcp://admin@localhost:4840/freeopcua/server/")
     try:
@@ -13,7 +16,6 @@ if __name__ == "__main__":
         #  should always be in address space such as Root or Objects
         root = client.get_root_node()
         print("Objects node is: ", root)
-cloud_connect_OPCUA
         # Node objects have methods to read and write node attributes
         #  as well as browse or populate address space
         print("Children of root are: ", root.get_children())
